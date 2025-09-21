@@ -1,0 +1,28 @@
+{
+  "name": "tf-widgets-core",
+  "version": "1.0.0",
+  "description": "Core utilities and shared functions for TF Widgets ecosystem",
+  "main": "dist/tf-widgets-core.min.js",
+  "module": "dist/tf-widgets-core.esm.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TFWidgets/tf-widgets-core.git"
+  },
+  "keywords": [
+    "widgets",
+    "utilities",
+    "shared",
+    "functions",
+    "core"
+  ],
+  "author": "TFWidgets",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

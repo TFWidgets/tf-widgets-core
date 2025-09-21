@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TF Widgets Core - Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 3.2em;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        
+        .demo-section {
+            max-width: 800px;
+            margin: 0 auto 60px auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .demo-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .code-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .output {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        
+        .widget-demo {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧩 TF Widgets Core</h1>
+        <p>Общие утилиты для всех виджетов TF Widgets</p>
+    </div>
+
+    <!-- DOM Utils Demo -->
+    <div class="demo-section">
+        <h2>🏗️ DOM Utilities</h2>
+        
+        <div class="demo-grid">
+            <div class="demo-item">
+                <h3>Создание элементов</h3>
+                <div class="code-example">
+const btn = DOM.createElement('button', {
+  className: 'my-btn',
+  'data-action': 'click'
+}, ['Click me!']);
+                </div>
+                <button class="btn" onclick="testCreateElement()">Создать элемент</button>
+                <div id="create-output" class="widget-demo"></div>
+            </div>
+            
+            <div class="demo-item">
+                <h3>Генерация ID</h3>
+                <div class="code-example">
+const id = DOM.generateId('widget');
+// widget-1671234567890-abc123
+                </div>
+                <button class="btn" onclick="testGenerateId()">Сгенерировать ID</button>
+                <div id="id-output" class="output"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DateTime Utils Demo -->
+    <div class="demo-section">
+        <h2>⏰ DateTime Utilities</h2>
+        
+        <div class="demo-grid">
+            <div class="demo-item">
+                <h3>Форматирование времени</h3>
+                <div class="code-example">
+DateTime.formatDuration(90000, 'hms', {
+  hours: 'ч',
+  minutes: 'м',
+  seconds: 'с'
+});
+                </div>
+                <button class="btn" onclick="testFormatDuration()">Форматировать</button>
+                <div id="duration-output" class="output"></div>
+            </div>
+            
+            <div class="demo-item">
+                <h3>Время до даты</h3>
+                <div class="code-example">
+DateTime.getTimeUntil('2025-01-01T00:00:00');
+                </div>
+                <button class="btn" onclick="testTimeUntil()">Время до НГ</button>
+                <div id="time-output" class="output"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Config Utils Demo -->
+    <div class="demo-section">
+        <h2>⚙️ Config Utilities</h2>
+        
+        <div class="demo-grid">
+            <div class="demo-item">
+                <h3>Слияние объектов</h3>
+                <div class="code-example">
+Config.merge(
+  {a: 1, b: {x: 1}}, 
+  {b: {y: 2}, c: 3}
+);
+                </div>
+                <button class="btn" onclick="testConfigMerge()">Объединить</button>
+                <div id="config-output" class="output"></div>
+            </div>
+            
+            <div class="demo-item">
+                <h3>Валидация</h3>
+                <div class="code-example">
+Config.validate(config, {
+  name: {required: true, type: 'string'},
+  age: {type: 'number'}
+});
+                </div>
+                <button class="btn" onclick="testValidation()">Валидировать</button>
+                <div id="validation-output" class="output"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Demo -->
+    <div class="demo-section">
+        <h2>📡 Event System</h2>
+        
+        <div class="demo-item">
+            <h3>События</h3>
+            <div class="code-example">
+const emitter = Events.create();
+emitter.on('test', (data) => console.log(data));
+emitter.emit('test', 'Hello World!');
+            </div>
+            <button class="btn" onclick="setupEvents()">Настроить события</button>
+            <button class="btn" onclick="emitTestEvent()">Отправить событие</button>
+            <div id="events-output" class="output"></div>
+        </div>
+    </div>
+
+    <!-- Storage Demo -->
+    <div class="demo-section">
+        <h2>💾 Storage Utilities</h2>
+        
+        <div class="demo-grid">
+            <div class="demo-item">
+                <h3>localStorage</h3>
+                <div class="code-example">
+Storage.set('test', {name: 'Widget'});
+const data = Storage.get('test');
+                </div>
+                <button class="btn" onclick="testStorage()">Сохранить</button>
+                <button class="btn" onclick="loadStorage()">Загрузить</button>
+                <div id="storage-output" class="output"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animation Demo -->
+    <div class="demo-section">
+        <h2>🎬 Animation Utilities</h2>
+        
+        <div class="demo-item">
+            <h3>Анимации</h3>
+            <div class="widget-demo">
+                <div id="animation-box" style="background: rgba(255,255,255,0.3); padding: 20px; border-radius: 8px; display: inline-block;">
+                    Анимированный блок
+                </div>
+            </div>
+            <button class="btn" onclick="testFadeOut()">Fade Out</button>
+            <button class="btn" onclick="testFadeIn()">Fade In</button>
+        </div>
+    </div>
+
+    <!-- Load TF Widgets Core -->
+    <script src="/src/index.js" type="module"></script>
+    
+    <script>
+        let testEmitter = null;
+
+        // Wait for core to load
+        setTimeout(() => {
+            window.TFWidgetsCore = {
+                DOM, DateTime, Config, Events, Storage, Animation, WidgetBase, AutoInit
+            };
+        }, 100);
+
+        function testCreateElement() {
+            const btn = DOM.createElement('button', {
+                className: 'btn',
+                'data-action': 'test'
+            }, ['Созданная кнопка!']);
+            
+            const output = document.getElementById('create-output');
+            output.innerHTML = '';
+            output.appendChild(btn);
+        }
+
+        function testGenerateId() {
+            const id1 = DOM.generateId('widget');
+            const id2 = DOM.generateId('test');
+            
+            document.getElementById('id-output').innerHTML = `
+                ${id1}<br>
+                ${id2}
+            `;
+        }
+
+        function testFormatDuration() {
+            const formatted1 = DateTime.formatDuration(90000, 'hms', {
+                hours: 'ч', minutes: 'м', seconds: 'с'
+            });
+            
+            const formatted2 = DateTime.formatDuration(3661000, 'dhms', {
+                days: 'д', hours: 'ч', minutes: 'м', seconds: 'с'
+            });
+            
+            document.getElementById('duration-output').innerHTML = `
+                90 секунд: ${formatted1}<br>
+                3661 секунд: ${formatted2}
+            `;
+        }
+
+        function testTimeUntil() {
+            const newYear = DateTime.getTimeUntil('2025-01-01T00:00:00');
+            const formatted = DateTime.formatDuration(newYear, 'dhms', {
+                days: 'д', hours: 'ч', minutes: 'м', seconds: 'с'
+            });
+            
+            document.getElementById('time-output').innerHTML = `
+                До Нового Года: ${formatted}
+            `;
+        }
+
+        function testConfigMerge() {
+            const result = Config.merge(
+                {a: 1, b: {x: 1, z: 3}}, 
+                {b: {y: 2}, c: 3}
+            );
+            
+            document.getElementById('config-output').innerHTML = 
+                JSON.stringify(result, null, 2);
+        }
+
+        function testValidation() {
+            const config = {name: 'Widget', age: '25'};
+            const schema = {
+                name: {required: true, type: 'string'},
+                age: {type: 'number'}
+            };
+            
+            const errors = Config.validate(config, schema);
+            
+            document.getElementById('validation-output').innerHTML = `
+                Config: ${JSON.stringify(config)}<br>
+                Errors: ${JSON.stringify(errors)}
+            `;
+        }
+
+        function setupEvents() {
+            testEmitter = Events.create();
+            testEmitter.on('test', (data) => {
+                const output = document.getElementById('events-output');
+                output.innerHTML += `Событие получено: ${data}<br>`;
+            });
+            
+            document.getElementById('events-output').innerHTML = 'События настроены!<br>';
+        }
+
+        function emitTestEvent() {
+            if (testEmitter) {
+                testEmitter.emit('test', 'Hello World! ' + new Date().toLocaleTimeString());
+            }
+        }
+
+        function testStorage() {
+            Storage.set('test-widget', {
+                name: 'Test Widget',
+                version: '1.0.0',
+                timestamp: Date.now()
+            });
+            
+            document.getElementById('storage-output').innerHTML = 'Данные сохранены в localStorage!';
+        }
+
+        function loadStorage() {
+            const data = Storage.get('test-widget');
+            
+            document.getElementById('storage-output').innerHTML = 
+                JSON.stringify(data, null, 2) || 'Нет данных';
+        }
+
+        function testFadeOut() {
+            const box = document.getElementById('animation-box');
+            Animation.fadeOut(box, 500);
+        }
+
+        function testFadeIn() {
+            const box = document.getElementById('animation-box');
+            Animation.fadeIn(box, 500);
+        }
+    </script>
+</body>
+</html>
